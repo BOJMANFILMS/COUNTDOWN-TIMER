@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bristol IMAX Countdown</title>
+<style>
+    body, html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: black;
+        font-family: Arial, sans-serif;
+    }
+    #countdown {
+        font-size: clamp(2rem, 10vw, 6em);
+        font-weight: bold;
+        color: white;
+        text-shadow:
+            0 0 10px orange,
+            0 0 20px orange,
+            0 0 30px darkorange;
+        letter-spacing: 5px;
+    }
+</style>
+</head>
+<body>
+
+<div id="countdown"></div>
+
+<script>
+    // Set your event date here
+    const eventDate = new Date("September 6, 2025 19:00:00").getTime();
+
+    const countdownFunction = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = eventDate - now;
+
+        if (distance < 0) {
+            clearInterval(countdownFunction);
+            document.getElementById("countdown").innerHTML = "THE PREMIERE HAS STARTED!";
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            `${days}D ${hours}H ${minutes}M ${seconds}S`;
+    }, 1000);
+</script>
+
+</body>
+</html>
